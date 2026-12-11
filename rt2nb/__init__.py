@@ -10,4 +10,4 @@ Two-phase design:
 Nothing in this package ever issues a write statement against RackTables.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

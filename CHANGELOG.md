@@ -3,7 +3,7 @@
 All notable changes to rt2nb are documented in this file. The format is loosely
 based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 1.1.0
 
 ### Added
 

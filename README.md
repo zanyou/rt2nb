@@ -41,7 +41,7 @@ combination:
 
 | Component | Version |
 |---|---|
-| rt2nb | 1.0.0 |
+| rt2nb | 1.1.0 |
 | NetBox | v4.7.7 (netbox-docker 5.1.2) and v4.6.8 (netbox-docker 5.0.2), both on PostgreSQL 18 |
 | RackTables | 0.20.x on MySQL / MariaDB |
 | Runtime | Docker (image built on `python:3.11-slim`) |
