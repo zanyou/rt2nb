@@ -3,6 +3,15 @@
 All notable changes to rt2nb are documented in this file. The format is loosely
 based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+### Fixed
+
+- Devices and VMs with a numeric RackTables attribute (`uint` / `float`, e.g.
+  "CPU, MHz") failed to import because the value was sent as a JSON number to a
+  text custom field, which NetBox rejects ("Value must be a string"). Values are
+  now sent as strings. NetBox 4.6 was affected as well.
+
 ## 1.0.0
 
 First public release. Migrates RackTables 0.20.x into NetBox 4.6 in three
