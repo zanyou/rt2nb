@@ -5,6 +5,13 @@ based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased
 
+### Added
+
+- NetBox 4.7 support. The same synthetic export snapshot (every category, plus
+  the known edge cases) was imported into NetBox v4.7.7 and v4.6.8 side by
+  side; import counts, `verify` output, re-run idempotency, and the resulting
+  objects are identical. No API changes in 4.7 required code changes.
+
 ### Fixed
 
 - Devices and VMs with a numeric RackTables attribute (`uint` / `float`, e.g.

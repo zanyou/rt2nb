@@ -26,7 +26,7 @@ def _resolve_categories(only: Optional[str], skip: Optional[str], universe) -> S
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="rt2nb",
-        description="Migrate RackTables 0.20.x to NetBox 4.6 (export/import/verify).",
+        description="Migrate RackTables 0.20.x to NetBox 4.x (export/import/verify).",
     )
     p.add_argument("--version", action="version", version=f"rt2nb {__version__}")
     p.add_argument("-c", "--config", default="config.yml", help="path to config.yml")
