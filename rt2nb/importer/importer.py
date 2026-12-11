@@ -42,6 +42,12 @@ EP_VLANGROUP = "ipam/vlan-groups"
 EP_VLAN = "ipam/vlans"
 
 
+def _text_cf(values: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Attribute custom fields are created as text; NetBox rejects non-str values."""
+    return {k: v if isinstance(v, str) or v is None else str(v)
+            for k, v in (values or {}).items()}
+
+
 class Importer:
     def __init__(self, nb: NetBoxClient, config, categories, dry_run: bool):
         self.nb = nb
@@ -359,7 +365,7 @@ class Importer:
                 "serial": (rec.get("serial") or "")[:50],
                 "asset_tag": (rec.get("asset_tag") or None),
                 "comments": rec.get("comments") or "",
-                "custom_fields": rec.get("custom_fields") or {},
+                "custom_fields": _text_cf(rec.get("custom_fields")),
                 "tags": rec.get("tags") or [],
             }
             if rack_id:
@@ -425,7 +431,7 @@ class Importer:
                 "role": self._ensure_role(rec.get("role")),
                 "status": "active",
                 "comments": rec.get("comments") or "",
-                "custom_fields": rec.get("custom_fields") or {},
+                "custom_fields": _text_cf(rec.get("custom_fields")),
                 "tags": rec.get("tags") or [],
             }
             self._safe(stat, "Object", rec.get("source_id"),
