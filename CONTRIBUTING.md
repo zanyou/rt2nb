@@ -1,7 +1,7 @@
 # Contributing to rt2nb
 
 Thanks for your interest in improving rt2nb. This is a focused tool for
-migrating RackTables 0.20.x into NetBox 4.6; contributions that keep it correct,
+migrating RackTables 0.20.x into NetBox 4.x; contributions that keep it correct,
 idempotent, and read-only against RackTables are very welcome.
 
 ## Development setup

@@ -3,7 +3,7 @@
 [![CI](https://github.com/zanyou/rt2nb/actions/workflows/ci.yml/badge.svg)](https://github.com/zanyou/rt2nb/actions/workflows/ci.yml)
 
 A two-phase, idempotent, dry-run-capable tool that migrates a **RackTables
-0.20.x** MySQL/MariaDB database into **NetBox 4.6** via the REST API. It reads
+0.20.x** MySQL/MariaDB database into **NetBox 4.6 / 4.7** via the REST API. It reads
 RackTables strictly **read-only**, writes an intermediate JSON snapshot you can
 review, and then upserts that snapshot into NetBox so you can run it as many
 times as you like without creating duplicates.
@@ -42,13 +42,15 @@ combination:
 | Component | Version |
 |---|---|
 | rt2nb | 1.0.0 |
-| NetBox | v4.6.8 (deployed via [netbox-docker](https://github.com/netbox-community/netbox-docker), PostgreSQL 18) |
+| NetBox | v4.7.7 (netbox-docker 5.1.2) and v4.6.8 (netbox-docker 5.0.2), both on PostgreSQL 18 |
 | RackTables | 0.20.x on MySQL / MariaDB |
 | Runtime | Docker (image built on `python:3.11-slim`) |
 | Python | 3.11 (inside the image) |
 
-Other NetBox 4.x releases and other Docker hosts are expected to work but were
-not part of this verified run.
+The v4.7.7 run exercised `import` and `verify` with a synthetic export snapshot
+and compared the result against v4.6.8; `export` does not talk to NetBox and is
+unchanged. Other NetBox 4.x releases and other Docker hosts are expected to work
+but were not part of this verified run.
 
 ## Features
 
@@ -73,7 +75,7 @@ not part of this verified run.
 ## How it works
 
 ```
-RackTables (MySQL/MariaDB)          NetBox 4.6 (REST API)
+RackTables (MySQL/MariaDB)          NetBox 4.x (REST API)
         │                                   ▲
         │  export (SELECT only)             │  import (create/update/skip)
         ▼                                   │

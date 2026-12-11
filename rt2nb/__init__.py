@@ -1,4 +1,4 @@
-"""RackTables 0.20.x -> NetBox 4.6 migration tool.
+"""RackTables 0.20.x -> NetBox 4.x migration tool.
 
 Two-phase design:
   * ``export``  reads the RackTables MySQL database (SELECT only) and writes

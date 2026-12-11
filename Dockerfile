@@ -4,7 +4,7 @@
 FROM python:3.11-slim
 
 LABEL org.opencontainers.image.title="rt2nb" \
-      org.opencontainers.image.description="RackTables 0.20.x -> NetBox 4.6 migration"
+      org.opencontainers.image.description="RackTables 0.20.x -> NetBox 4.x migration"
 
 WORKDIR /app
 
