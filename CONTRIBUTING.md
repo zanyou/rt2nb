@@ -58,7 +58,8 @@ appreciated.
 - Keep PRs focused on a single change and describe what and why.
 - Include tests for new behaviour and note any config or mapping changes.
 - Make sure `pytest` passes.
-- Update `README.md` and `CHANGELOG.md` when behaviour or capabilities change.
+- Update `README.md` when behaviour or capabilities change, and add a
+  `CHANGELOG.md` entry under `Unreleased`.
 
 By contributing, you agree that your contributions are licensed under the
 project's [MIT License](LICENSE).
